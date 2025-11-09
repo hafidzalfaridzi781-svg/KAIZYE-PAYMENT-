@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT BY KAIZYE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://files.catbox.moe/3f0ia3.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffcc00;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+
+        .payment-section {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+
+        .payment-option {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .payment-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+
+        .payment-detail {
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ffcc00;
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #ffdd44;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+        }
+
+        .btn-telegram {
+            background-color: #0088cc;
+            color: white;
+        }
+
+        .btn-telegram:hover {
+            background-color: #0099dd;
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 90%;
+            max-height: 90%;
+            text-align: center;
+        }
+
+        .modal img {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 5px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .music-control button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .payment-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pembayaran</h1>
+        <p class="subtitle">Silakan pilih metode pembayaran yang tersedia</p>
+        
+        <div class="payment-section">
+            <h2>Transfer Dana</h2>
+            <div class="payment-option">
+                <div class="payment-title">DANA</div>
+                <div class="payment-detail">Nomor: 088229286129</div>
+                <div class="payment-detail">Atas Nama: ROH*****</div>
+            </div>
+        </div>
+        
+        <div class="payment-section">
+            <h2>QRIS</h2>
+            <div class="payment-option">
+                <div class="payment-title">Scan QR Code</div>
+                <p>Klik tombol di bawah untuk melihat QR Code</p>
+                <button class="btn" id="showQRBtn">Tampilkan QRIS</button>
+            </div>
+        </div>
+        
+        <div class="payment-section">
+            <h2>Bantuan</h2>
+            <p>Jika mengalami kendala dalam pembayaran, hubungi admin kami:</p>
+            <a href="https://t.me/KAIZYE_STORE" class="btn btn-telegram">Hubungi Admin di Telegram</a>
+        </div>
+    </div>
+
+    <!-- Modal untuk QRIS -->
+    <div id="qrModal" class="modal">
+        <span class="close-btn">&times;</span>
+        <div class="modal-content">
+            <h2>QRIS Pembayaran</h2>
+            <img src="https://files.catbox.moe/iwygx9.jpg" alt="QR Code Pembayaran">
+            <p>Scan QR Code di atas untuk melakukan pembayaran</p>
+        </div>
+    </div>
+
+    <!-- Kontrol Musik -->
+    <div class="music-control">
+        <button id="playBtn">▶️</button>
+        <button id="pauseBtn">⏸️</button>
+        <button id="stopBtn">⏹️</button>
+    </div>
+
+    <!-- Audio untuk musik -->
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/8p8v3q.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <script>
+        // Modal QRIS
+        const modal = document.getElementById('qrModal');
+        const showQRBtn = document.getElementById('showQRBtn');
+        const closeBtn = document.querySelector('.close-btn');
+
+        showQRBtn.onclick = function() {
+            modal.style.display = 'flex';
+        }
+
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Kontrol Musik
+        const bgMusic = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+
+        // Auto play musik saat halaman dimuat
+        window.addEventListener('load', function() {
+            bgMusic.play().catch(function(error) {
+                console.log('Auto-play diblokir oleh browser: ', error);
+            });
+        });
+
+        playBtn.onclick = function() {
+            bgMusic.play();
+        }
+
+        pauseBtn.onclick = function() {
+            bgMusic.pause();
+        }
+
+        stopBtn.onclick = function() {
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+        }
+    </script>
+</body>
+</html>
